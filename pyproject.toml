@@ -1,0 +1,13 @@
+[project]
+name = "financecorp-lakehouse"
+version = "0.1.0"
+description = "Digital banking lakehouse on Databricks: Bronze, Silver, Gold (star schema)"
+requires-python = ">=3.10"
+dependencies = ["pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyspark>=3.5,<4", "pyyaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+resources:
+  jobs:
+    setup_job:
+      name: setup_unity_catalog
+      description: One-time setup of the catalog, schemas and volumes. Upload the raw files afterwards.
+      tasks:
+        - task_key: setup_unity_catalog
+          notebook_task:
+            notebook_path: ../../notebooks/00_setup_unity_catalog.py
+            base_parameters:
+              catalog: ${var.catalog}

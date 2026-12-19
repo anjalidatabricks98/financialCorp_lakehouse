@@ -1,0 +1,42 @@
+# Source and entity definitions. Nothing environment-specific lives here:
+# the catalog name comes from the bundle variable `catalog`.
+
+bronze:
+  # Auto Loader options per source (landing folder = <volume>/<source name>).
+  # Free Edition cannot run long streaming triggers, so everything uses availableNow.
+  trigger: {availableNow: true}
+  sources:
+    customers:    {format: csv,  options: {header: "true"}}
+    accounts:     {format: json, options: {multiline: "true"}}
+    transactions: {format: csv,  options: {header: "true"}}
+    loans:        {format: json, options: {multiLine: "false"}}   # JSON Lines: one object per line
+    branches:     {format: json, options: {multiLine: "true"}}
+
+silver:
+  # pk           : business key. Used to dedup inside a micro-batch and as the MERGE key.
+  # order_by     : when a key repeats in one batch, the row with the latest value wins.
+  # references   : Silver tables whose key must exist (rows are flagged, not dropped, when it does not).
+  customers:
+    pk: customer_id
+    order_by: _ingest_timestamp
+    references: []
+  accounts:
+    pk: account_id
+    order_by: created_timestamp
+    references:
+      - {entity: customers, key: customer_id}
+  transactions:
+    pk: transaction_id
+    order_by: transaction_timestamp
+    references:
+      - {entity: accounts, key: account_id}
+  loans:
+    pk: loan_id
+    order_by: last_updated
+    references:
+      - {entity: customers, key: customer_id}
+      - {entity: accounts, key: account_id}
+  branches:
+    pk: branch_code
+    order_by: null
+    references: []

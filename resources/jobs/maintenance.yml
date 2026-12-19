@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    maintenance_job:
+      name: delta_maintenance
+      description: OPTIMIZE + ZORDER + VACUUM on the busiest Silver and Gold tables.
+      max_concurrent_runs: 1
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+      schedule:
+        quartz_cron_expression: "0 0 3 ? * SUN"   # Sundays 03:00
+        timezone_id: Asia/Kolkata
+        pause_status: ${var.schedule_status}
+      tasks:
+        - task_key: optimize_and_vacuum
+          notebook_task:
+            notebook_path: ../../notebooks/maintenance/optimize_and_vacuum.py
+            base_parameters:
+              catalog: ${var.catalog}

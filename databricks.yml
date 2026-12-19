@@ -1,0 +1,50 @@
+# Databricks Asset Bundle: deploys the notebooks, the `lakehouse` package and the jobs.
+#   databricks bundle validate            check the configuration
+#   databricks bundle deploy -t dev       upload files and create the jobs
+#   databricks bundle run setup_job -t dev
+#   databricks bundle run lakehouse_pipeline -t dev
+bundle:
+  name: financecorp_lakehouse
+
+include:
+  - resources/jobs/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog used by every layer
+    default: practice_project
+  alert_email:
+    description: Address that receives job-failure e-mails (change it!)
+    default: your.name@example.com
+  schedule_status:
+    description: PAUSED or UNPAUSED for the scheduled jobs
+    default: PAUSED
+
+targets:
+  # All three environments live in ONE workspace (Free Edition allows only one) and are kept apart by catalog:
+  #   dev   -> practice_project         stage -> practice_project_stage         prod -> practice_project_prod
+  # Each target deploys its own copy of the files and jobs (workspace.root_path contains the target name),
+  # and job names carry a prefix so the three copies are easy to tell apart.
+  dev:
+    # Development mode prefixes job names with [dev <you>] and pauses schedules.
+    mode: development
+    default: true
+    # The workspace is taken from your CLI profile (`databricks auth login --host <url>`)
+    # or from DATABRICKS_HOST. To pin it here instead, add:
+    #   workspace:
+    #     host: https://<your-workspace>.cloud.databricks.com
+
+  stage:
+    presets:
+      name_prefix: "[stage] "
+    variables:
+      catalog: practice_project_stage
+      schedule_status: PAUSED          # stage is run by hand before a release
+
+  prod:
+    # Not `mode: production`: that mode expects a service principal (run_as), which Free Edition does not have.
+    presets:
+      name_prefix: "[prod] "
+    variables:
+      catalog: practice_project_prod
+      schedule_status: UNPAUSED

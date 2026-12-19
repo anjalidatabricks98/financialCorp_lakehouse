@@ -1,0 +1,11 @@
+# Tables to OPTIMIZE (with ZORDER) and VACUUM. Names are schema.table (the catalog is a bundle variable).
+retain_hours: 168        # 7 days of history is kept by VACUUM
+tables:
+  - {table: silver.streaming_silver_customers,    zorder: [customer_id]}
+  - {table: silver.streaming_silver_accounts,     zorder: [account_id]}
+  - {table: silver.streaming_silver_transactions, zorder: [from_account_id]}
+  - {table: silver.streaming_silver_loans,        zorder: [customer_id]}
+  - {table: gold.fact_transaction,                zorder: [date_key, customer_sk]}
+  - {table: gold.fact_loan,                       zorder: [customer_sk]}
+  - {table: gold.fact_account_balance,            zorder: [account_sk]}
+  - {table: gold.customer_360,                    zorder: [customer_sk]}

@@ -1,0 +1,32 @@
+# Data quality rules checked after every pipeline run. Thresholds are examples: agree real ones with the business.
+
+not_empty:
+  - silver.streaming_silver_customers
+  - silver.streaming_silver_accounts
+  - silver.streaming_silver_transactions
+  - silver.streaming_silver_loans
+  - silver.streaming_silver_branches
+  - gold.fact_transaction
+  - gold.fact_loan
+  - gold.fact_account_balance
+  - gold.customer_360
+
+unique_keys:
+  silver.streaming_silver_customers:    [customer_id]
+  silver.streaming_silver_accounts:     [account_id]
+  silver.streaming_silver_transactions: [transaction_id]
+  silver.streaming_silver_loans:        [loan_id]
+  silver.streaming_silver_branches:     [branch_code]
+  gold.dim_customer:                    [customer_sk]
+  gold.dim_account:                     [account_sk]
+  gold.dim_branch:                      [branch_sk]
+  gold.dim_date:                        [date_key]
+  gold.fact_transaction:                [transaction_id]
+  gold.fact_loan:                       [loan_id]
+  gold.customer_360:                    [customer_sk]
+
+# Share (%) of fact rows allowed to point at the Unknown member (key -1)
+max_unknown_key_pct:
+  gold.fact_transaction: {customer_sk: 15, branch_sk: 10, from_account_sk: 10}
+  gold.fact_loan:        {customer_sk: 10, account_sk: 10, branch_sk: 10}
+  gold.fact_account_balance: {customer_sk: 10, branch_sk: 10}
