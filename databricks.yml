@@ -15,7 +15,7 @@ variables:
     default: practice_project
   alert_email:
     description: Address that receives job-failure e-mails (change it!)
-    default: your.name@example.com
+    default: anjalidatabricks98@gmail.com
   schedule_status:
     description: PAUSED or UNPAUSED for the scheduled jobs
     default: PAUSED

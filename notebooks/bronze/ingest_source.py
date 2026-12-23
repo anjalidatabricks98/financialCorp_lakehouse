@@ -6,6 +6,7 @@
 # MAGIC
 # MAGIC Parameters: `catalog`, `source` (customers, accounts, transactions, loans or branches).
 # MAGIC Format and options per source are in `configs/sources.yml`.
+# MAGIC Notebooks are thin starters, and the logic lives in a Python package under src(or lakehouse).
 
 # COMMAND ----------
 
